@@ -5,7 +5,7 @@ set(CMAKE_CXX_STANDARD 17)
 
 include(FetchContent)
 
-# Fetch xlnt ( library used for working excel )
+# Fetch xlnt (library for Excel)
 FetchContent_Declare(
   xlnt
   GIT_REPOSITORY https://github.com/tfussell/xlnt.git
@@ -13,7 +13,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(xlnt)
 
-# Fetch tabulate
+# Fetch tabulate (library for tables)
 FetchContent_Declare(
   tabulate
   GIT_REPOSITORY https://github.com/p-ranav/tabulate.git
@@ -21,9 +21,19 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(tabulate)
 
-# Add your main.cpp or other source files
-add_executable(ExcelTableApp main.cpp)
+# Include headers folder
+include_directories(include)
+
+# All source files
+add_executable(StudentManagementSystem
+    main.cpp
+    src/Student.cpp
+    src/User.cpp
+    src/AuthManager.cpp
+    src/ExcelUtils.cpp
+    src/MenuUtils.cpp
+    src/StudentUtils.cpp
+)
 
 # Link libraries
-target_link_libraries(ExcelTableApp PRIVATE xlnt tabulate)
-
+target_link_libraries(StudentManagementSystem PRIVATE xlnt tabulate)
