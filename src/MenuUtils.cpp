@@ -1,9 +1,4 @@
-/*
- * MenuUtils.cpp
- * ──────────────────────────────────────────────
- * Table columns match Excel layout:
- *   # | ID | Name | Age | Gender | Subject | Score | Grade | GPA
- */
+
 #include "MenuUtils.hpp"
 #include <iostream>
 #include <algorithm>
@@ -13,7 +8,7 @@
 using namespace std;
 using namespace tabulate;
 
-// ── Print Menu ────────────────────────────────────────────────
+//  Print Menu 
 void printMenu(vector<string> MenuList) {
   Table table;
   table.add_row({"NO", "Menu"});
@@ -24,7 +19,7 @@ void printMenu(vector<string> MenuList) {
   cout << table << endl;
 }
 
-// ── Print Student Table with Pagination ───────────────────────
+//  Print Student Table with Pagination 
 void printStudentTable(vector<Student> studentsList) {
   int pageSize    = 3;
   int TotalPages  = ((int)studentsList.size() + pageSize - 1) / pageSize;

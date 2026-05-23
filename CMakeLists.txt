@@ -13,8 +13,7 @@ FetchContent_Declare(
 )
 FetchContent_MakeAvailable(xlnt)
 
-# ── Patch xlnt files missing <cstdint> ───────────────────────
-# These files use std::uint64_t / std::int32_t but don't include <cstdint>
+
 set(XLNT_FILES_TO_PATCH
   "${xlnt_SOURCE_DIR}/source/utils/time.cpp"
   "${xlnt_SOURCE_DIR}/source/utils/timedelta.cpp"

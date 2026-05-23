@@ -1,19 +1,11 @@
-/*
- * ExcelUtils.cpp
- * ──────────────────────────────────────────────
- * Excel layout — one row per subject:
- *
- *   A=ID | B=Name | C=Age | D=Gender | E=Subject | F=Score | G=Grade
- *   S001 | John   | 20   | M        | English   | 100     | A
- *   S001 | John   | 20   | M        | Math      | 85      | B
- */
+
 #include "ExcelUtils.hpp"
 #include <iostream>
 #include <map>
 #include <xlnt/xlnt.hpp>
 using namespace std;
 
-// ── Helper: score → letter grade ─────────────────────────────
+//  score and letter grade 
 string getGrade(float score) {
   if      (score >= 90) return "A";
   else if (score >= 80) return "B";
@@ -22,7 +14,7 @@ string getGrade(float score) {
   else                  return "F";
 }
 
-// ── Write ─────────────────────────────────────────────────────
+// Write
 void writeVectorToExcel(string filename, vector<Student> students) {
   xlnt::workbook wb;
   auto ws = wb.active_sheet();
@@ -68,7 +60,7 @@ void writeVectorToExcel(string filename, vector<Student> students) {
   cout << "Successfully saved to Excel file ✅" << endl;
 }
 
-// ── Read ──────────────────────────────────────────────────────
+// Read
 vector<Student> readStudentsFromExcel(const string& filename) {
   vector<Student> students;
   xlnt::workbook wb;

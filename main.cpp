@@ -1,26 +1,5 @@
-/*
- * main.cpp
- * ──────────────────────────────────────────────
- * Entry point of the Student Management System.
- *
- * Program flow:
- *   1. Login loop    → must authenticate before anything
- *   2. Load Excel    → read existing student data from file
- *   3. Show menu     → admin/teacher (9 options) vs student (5 options)
- *   4. Handle option → calls right function from utility files
- *   5. After logout  → offer re-login or exit
- *
- * Admin/Teacher menu:    Student menu:
- *   1. Enter student       1. Show All Students
- *   2. Edit student        2. Search Student
- *   3. Delete student      3. Sort Students
- *   4. Show All Students   4. View Score / GPA
- *   5. Search Student      5. Logout
- *   6. Sort Students
- *   7. Add Subject Score
- *   8. View Score / GPA
- *   9. Logout
- */
+
+ 
 #include <iostream>
 #include <vector>
 #include <string>
@@ -37,7 +16,7 @@ int main() {
   system("clear");
   string filename = "studentdata.xlsx";
 
-  // ── Step 1: Login loop ────────────────────────────────────
+  //  Login loop 
   while (loggedInUser == nullptr) {
     bool success = login();
     if (!success) {
@@ -47,10 +26,10 @@ int main() {
     }
   }
 
-  // ── Step 2: Load student data from Excel ──────────────────
+  //Load student data from Excel
   vector<Student> studentLists = readStudentsFromExcel(filename);
 
-  // ── Step 3: Build menus ───────────────────────────────────
+  //  Build menus 
   vector<string> adminMenu = {
       "Enter new student",   // 1 - Insert new record
       "Edit Student info",   // 2 - Update existing record
@@ -75,14 +54,14 @@ int main() {
                   loggedInUser->getRole() == "teacher");
   int option;
 
-  // ── Step 4: Main program loop ─────────────────────────────
+  // Step 4: Main program loop 
   do {
     system("clear");
     cout << "Logged in as: " << loggedInUser->getUsername()
          << " [" << loggedInUser->getRole() << "]" << endl << endl;
 
     if (isAdmin) {
-      // ── Admin / Teacher menu ──────────────────────────────
+      // Admin / Teacher menu 
       printMenu(adminMenu);
       cout << "Choose your option : ";
       cin >> option;
@@ -146,7 +125,7 @@ int main() {
       }
 
     } else {
-      // ── Student menu (read-only + view score) ─────────────
+      //  Student menu (read-only + view score)
       printMenu(studentMenu);
       cout << "Choose your option : ";
       cin >> option;
@@ -161,7 +140,7 @@ int main() {
       }
     }
 
-    // ── Step 5: After logout — offer re-login ─────────────
+    //   After logout — offer re-login
     if (loggedInUser == nullptr) {
       cout << "Login again? (Y/N): ";
       char c; cin >> c;

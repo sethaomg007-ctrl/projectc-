@@ -1,16 +1,4 @@
-/*
- * StudentSort.cpp
- * ──────────────────────────────────────────────
- * Implements search, sort, subject score entry, and GPA view.
- *
- * addSubjectScore():
- *   - User types student NAME (not number)
- *   - Only 1 subject allowed per student
- *   - If student already has a subject → reject with message
- *
- * viewScoreGPA():
- *   - User types student NAME to view their score
- */
+
 #include "StudentSort.hpp"
 #include "ExcelUtils.hpp"
 #include <iostream>
@@ -21,7 +9,7 @@
 using namespace std;
 using namespace tabulate;
 
-// ── Search ────────────────────────────────────────────────────
+//  Search 
 void searchStudent(vector<Student>& students) {
   string searchName;
   cout << "Enter Student Name to search : ";
@@ -47,7 +35,7 @@ void searchStudent(vector<Student>& students) {
   if (!found) cout << "Student Not Found ❌" << endl;
 }
 
-// ── Sort ──────────────────────────────────────────────────────
+// Sort 
 void sortStudents(vector<Student>& students) {
   cout << "Sort by:"              << endl;
   cout << "1. Name (A-Z)"        << endl;
@@ -85,7 +73,7 @@ void sortStudents(vector<Student>& students) {
   }
 }
 
-// ── Add Subject Score ─────────────────────────────────────────
+//  Add Subject Score 
 void addSubjectScore(vector<Student>& students, const string& filename) {
   if (students.empty()) {
     cout << "No students available ❌" << endl;
@@ -113,7 +101,7 @@ void addSubjectScore(vector<Student>& students, const string& filename) {
     return;
   }
 
-  // Check if student already has a subject — only 1 allowed
+  // Check if student already has a subject and  only 1 allowed
   if (!target->getSubjects().empty()) {
     auto existing = target->getSubjects();
     cout << "❌ This student already has a subject!" << endl;
@@ -143,7 +131,7 @@ void addSubjectScore(vector<Student>& students, const string& filename) {
   cout << "Subject score added successfully ✅" << endl;
 }
 
-// ── View Score and GPA ────────────────────────────────────────
+//  View Score and GPA 
 void viewScoreGPA(vector<Student>& students) {
   if (students.empty()) {
     cout << "No students available ❌" << endl;

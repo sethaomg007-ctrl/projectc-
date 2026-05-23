@@ -1,14 +1,5 @@
 #pragma once
-/*
- * StudentSort.hpp
- * ──────────────────────────────────────────────
- * Declares search, sort, subject score, and GPA view functions.
- *
- * searchStudent() → find student by name, print all info
- * sortStudents()  → sort by name or age (4 modes)
- * addSubjectScore() → pick a student, add subject + score
- * viewScoreGPA()    → pick a student, show all subjects + GPA
- */
+
 #include <string>
 #include <vector>
 #include "Student.hpp"
